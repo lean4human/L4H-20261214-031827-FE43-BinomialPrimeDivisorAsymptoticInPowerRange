@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-031827-FE43-BinomialPrimeDivisorAsymptoticInPowerRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1ad32e1192bf75e491a6f972bbde6306b957586220e96ead8e165683ea7f1cb0",
+      "source": {
+        "revision": "c462f85fc71d7d947ffc808c9ef03ebcbbf7ba8f",
+        "path": "README.md",
+        "sha256": "2694ced5a5d7e9c6777bd0b67048b693d4fbca1b4249ff50f73e567701c606c8",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Acta paper, printed p. 77, closing two paragraphs of Section 2, with the first question of Erdős Problems no. 685 specifying the power range.",
+        "prior_credit": "Paul Erdős posed the conjecture in the 1979 Acta paper. Erdős Problems gives the precise power range. The Formal Conjectures authors express the uniform relative error as a Lean proposition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Write $\\omega(m)$ for the number of distinct prime divisors of a positive integer $m$. For each fixed $\\varepsilon>0$, does the following asymptotic formula hold as $n\\to\\infty$, uniformly in $k$ over the stated range?\n\n$$\n\\omega\\!\\left(\\binom{n}{k}\\right)=(1+o(1))\\,k\\sum_{\\substack{k<p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{p}.\n$$",
+          "title": "Asymptotic Count of Distinct Prime Divisors of Binomial Coefficients (Erdős Problem 685, Power Range)",
+          "value": "The formal statement makes the power bounds, both endpoints of the prime sum and the uniform error precise. A proof or a disproof settles the first question in Erdős Problem 685."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，用 $\\omega(m)$ 表示其不同素因子的个数。固定任意 $\\varepsilon>0$。当 $n\\to\\infty$ 时，下列渐近公式是否对指定范围内的所有 $k$ 一致成立？\n\n$$\n\\omega\\!\\left(\\binom{n}{k}\\right)=(1+o(1))\\,k\\sum_{\\substack{k<p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{p}.\n$$",
+          "title": "二项式系数不同素因子数的渐近公式（Erdős 第 685 题，幂次范围）",
+          "value": "形式化目标明确了幂次范围、素数求和的两个端点和误差的一致性。证明或否证该命题即可回答 Erdős 第 685 题的首问。"
+        }
+      }
+    }
+  }
 }
