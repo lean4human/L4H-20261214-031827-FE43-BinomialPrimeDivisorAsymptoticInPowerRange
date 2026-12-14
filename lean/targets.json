@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1ad32e1192bf75e491a6f972bbde6306b957586220e96ead8e165683ea7f1cb0",
-      "source": {
-        "revision": "2bef3ca427ba3db5800ab3bf749d6bd77f065c53",
-        "path": "README.md",
-        "sha256": "3aebd6b063b9311b589300276fe997913b2bdd0ba1a8cc8479833730ca2909d1",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Acta paper, printed p. 77, closing two paragraphs of Section 2, with the first question of Erdős Problems no. 685 specifying the power range.",
-        "prior_credit": "Paul Erdős posed the conjecture in the 1979 Acta paper. Erdős Problems gives the precise power range. The Formal Conjectures authors express the uniform relative error as a Lean proposition."
-      },
       "reading": {
         "en": {
           "statement": "Write $\\omega(m)$ for the number of distinct prime divisors of a positive integer $m$. For each fixed $\\varepsilon>0$, does the following asymptotic formula hold as $n\\to\\infty$, uniformly in $k$ over the stated range?\n\n$$\n\\omega\\!\\left(\\binom{n}{k}\\right)=(1+o(1))\\,k\\sum_{\\substack{k<p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{p}.\n$$",
@@ -35,7 +23,43 @@
           "title": "二项式系数不同素因子数的渐近公式（Erdős 第 685 题，幂次范围）",
           "value": "形式化目标明确了幂次范围、素数求和的两个端点和误差的一致性。证明或否证该命题即可回答 Erdős 第 685 题的首问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "下标可以恰等于幂次上界。下界和素数和的两个端点均为严格边界。ε 至少为二分之一时大 n 的区间为空。有限个小 n 可由提高阈值处理。",
+        "correspondence": {
+          "conclusion": "计数与主项 kS 的绝对差至多为 δkS。主项在足够大的合格 n 上为正，故这等价于原题所求的相对渐近式在所定范围中对 k 一致成立。",
+          "correspondence": "自然数最终过滤器展开为阈值量词，Nat.choose 的素因子集合基数对应上游的算术函数 ω，实数倒数和与两条幂界均与固定首问相合。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/685.lean#L54-L75",
+          "definitions": "两种语言均将 ω 定义为不同素因子的个数，素数倒数和取两个开端点。Lean 以 Nat.choose、素因子有限集合基数及开区间内素数的实数倒数表达。",
+          "hypotheses": "任取正实数 ε 及 δ 后选择自然数 N，对 n≥N 的全部自然数 n 和满足 n^ε<k≤n^(1−ε) 的全部自然数 k 作估计。下界严格，上界容许相等。",
+          "reviewer": "site-review-KrOcEIi0-96DrhqDdkxRRzZCCuoNKum-si66I-urK40",
+          "scope": "覆盖 E685 的幂次首问。末句的对数幂下界加强了下边界，仍有独立的量词和验收。印本式九的对数比较与短区间平滑数定理可提供背景及部分范围的结论。https://users.renyi.hu/~p_erdos/1979-23.pdf#page=7 https://www.erdosproblems.com/685#content https://arxiv.org/html/2409.05761v1#S1.Thmtheorem1",
+          "source_statement": "Paul Erdős 的一九七九年 Acta 期刊版卷三十三第一至二期印本第 77 页第 2 节末，给出二项式系数不同素因子个数的渐近式，并分别提到正幂下界及对数幂追问。精确上界见 E685 索引首问。https://users.renyi.hu/~p_erdos/1979-23.pdf#page=7 https://www.erdosproblems.com/685#content"
+        },
+        "dependencies": "同一修订的管理回读、冻结 Git 文件字节与目标摘要相符。比较使用固定 Formal Conjectures 声明。冻结目标的 elaboration 与解答验证沿用本站题仓正式 CI。",
+        "domains": "n、k、p、N 取自然数。ε、δ、实数幂和估计值取实数。对足够大的 n，两个幂界使 k 落在零与 n 之间，二项式系数为正。",
+        "evidence": {
+          "audit_sha256": "0670f3f0d0168b2744966678dab5f6091759179558be1ee2442b801a4fb008ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d670d2216c4a8225e7a149f0db9dfe3dca705216851a1b7a319a0ccd82b4d1b8"
+        },
+        "nonvacuity": "任取介于零与二分之一的固定 ε，足够大的 n 可取平方根向下取整为 k。二倍 k 小于 n 最终对整个区间成立，Bertrand 定理保证主项为正。",
+        "preparer": "site-publication-2bef3ca427ba3db5800ab3bf749d6bd77f065c53",
+        "reviewer": "site-review-KrOcEIi0-96DrhqDdkxRRzZCCuoNKum-si66I-urK40",
+        "source_sha256": "3aebd6b063b9311b589300276fe997913b2bdd0ba1a8cc8479833730ca2909d1",
+        "target_digest": "1ad32e1192bf75e491a6f972bbde6306b957586220e96ead8e165683ea7f1cb0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Acta paper, printed p. 77, closing two paragraphs of Section 2, with the first question of Erdős Problems no. 685 specifying the power range.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture in the 1979 Acta paper. Erdős Problems gives the precise power range. The Formal Conjectures authors express the uniform relative error as a Lean proposition.",
+        "revision": "2bef3ca427ba3db5800ab3bf749d6bd77f065c53",
+        "sha256": "3aebd6b063b9311b589300276fe997913b2bdd0ba1a8cc8479833730ca2909d1"
+      },
+      "state": "ready",
+      "target_digest": "1ad32e1192bf75e491a6f972bbde6306b957586220e96ead8e165683ea7f1cb0"
     }
   }
 }

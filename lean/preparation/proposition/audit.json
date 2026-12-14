@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若二项式系数等于一，其素因子集合为空，计数为零。小 n 可由最终阈值排除。",
+      "clause": "distinct-prime-factors",
+      "conclusion": "每个素因子只计一次，故目标中的基数等于印本第 71 页定义的 ν 在该二项式系数上的值。",
+      "definitions": "Nat.choose 给出整数二项式系数。primeFactors 是素因子的有限集合，取集合基数后转为实数。",
+      "dependencies": "固定 Formal Conjectures 文件第 88 至 89 行用 Mathlib 的定义给出了该基数与算术函数 ω 的等式。",
+      "hypotheses": "当 n 至少为二且满足正幂阈值时，下标为正且严格小于 n，因此二项式系数为正。",
+      "nonvacuity": "例如 n 为八十一、k 为九、ε 为四分之一时符合两个幂界，计数对象是正整数。",
+      "quantifiers": "题面以任意正整数解释计数函数。目标将它应用于对每组达到阈值的自然数 n、k 所构成的二项式系数。",
+      "scope_and_credit": "印本第 71 页的计数定义和第 77 页的猜想归 Paul Erdős。中文题面也明确写了不同素因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如端点二和五都是素数时仍被排除，和只有三的倒数。无合格素数时有限和为零。",
+      "clause": "prime-reciprocal-sum",
+      "conclusion": "题面中的 S(k,n) 与 primeRecipSum k n 有相同的开端点、求和对象和被加数。",
+      "definitions": "Finset.Ioo 取开区间，Nat.Prime 筛出素数，显式实数强制转换使每个被加数为实数倒数。",
+      "dependencies": "区间和筛选的含义可对照固定 Formal Conjectures 文件第 36 至 44 行的定义和端点示例。",
+      "hypotheses": "求和项必须同时满足 k 小于 p、p 小于 n 以及 p 为素数，因此分母至少为二。",
+      "nonvacuity": "对固定正 ε 的足够大合格 n，有二倍的 k 小于 n。Bertrand 定理在 k 与 n 之间给出素数。",
+      "quantifiers": "每一组 n、k 有各自的有限求和区间。每个区间中的自然数 p 经素数筛选后恰好出现一次。",
+      "scope_and_credit": "印本第 77 页的求和式与 E685 索引首问采用相同的开端点。冻结中英文均明确了素数筛选。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε 等于零时在量词域外。ε 至少为二分之一时，n 至少为二上的开闭幂区间为空。",
+      "clause": "positive-epsilon",
+      "conclusion": "对任取的固定正 ε，趋于无穷时的误差要求对指定范围的下标 k 一致成立。",
+      "definitions": "ε 是实数幂指数参数。上界指数的一减 ε 按实数减法计算，下标 n 和 k 仍为自然数。",
+      "dependencies": "E685 索引首问以正 ε 和足够大的 n 开篇。固定声明第 55 行写出了相同量词的顺序。",
+      "hypotheses": "ε 严格为正。每个达到阈值的 n 上，取同时通过两个幂界的所有 k。",
+      "nonvacuity": "ε 在零与二分之一之间时，足够大的 n 可取平方根的向下取整作为合格下标。",
+      "quantifiers": "中文的任意固定 ε 对应最外层的全称量词。给定 ε 后再选择误差容许值和自然数阈值。",
+      "scope_and_credit": "印本说明幂下界，精确上界由 E685 索引首问明确。中文题面逐项保留了这些量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于下界的整数下标被排除。等于上界的整数下标可纳入，但仍须通过严格下界。",
+      "clause": "power-range",
+      "conclusion": "误差不等式恰在两条幂界共同选出的整数下标上被要求，中英文区间的开闭方向相同。",
+      "definitions": "n 与 k 是自然数。幂界中的底数和比较对象转换为实数，从而适用于非整数指数。",
+      "dependencies": "确切幂界来自 E685 正文首问，并与固定 Lean 第 56 行的两条比较逐字对应。",
+      "hypotheses": "k 严格大于 n 的 ε 次方，同时至多为 n 的一减 ε 次方。这两个条件都作为蕴涵前件。",
+      "nonvacuity": "以 ε 为四分之一时，足够大的平方数 n 允许取整数平方根 k，并在任意固定阈值后仍有选择。",
+      "quantifiers": "目标对阈值后的每个自然数 n 以及每个自然数 k 检查前提。阈值已经由 ε 和 δ 选定。",
+      "scope_and_credit": "此处录入 Paul Erdős 猜想的幂次首问。印本最后一句和固定声明第二项另问对数幂下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 恰等于 N 时仍在检查内。可以增大 N 以回避只发生在有限个小 n 上的现象。",
+      "clause": "uniform-threshold",
+      "conclusion": "同一 N 约束每个后续 n 的所有合格下标，表达两种语言题面所要求的误差一致性。",
+      "definitions": "自然数上的 eventually atTop 等价于存在自然数 N，使断言对所有 n 大于或等于 N 成立。",
+      "dependencies": "固定声明第 51 行写明一致性，第 55 行以自然数 atTop 过滤器表达相同的最终量词。",
+      "hypotheses": "δ 遍及所有正实数。n 必须达到阈值，随后 k 必须通过两个幂界。",
+      "nonvacuity": "固定 ε 为四分之一且任取正 δ，所有足够大的平方数仍给出合格下标，无法靠择阈值避开。",
+      "quantifiers": "正实数 ε 和 δ 在先，然后存在自然数 N，最后对所有 n 和 k 量化。N 因此可依赖 ε、δ。",
+      "scope_and_credit": "把最终量词展开成显式阈值保留了 Formal Conjectures 对首问的陈述。选择 N 不涉及 k。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "显式误差式在主项为零时仍有定义，此时要求计数为零。可增大阈值到主项为正的范围。",
+      "clause": "asymptotic-formula",
+      "conclusion": "在主项为正的最终范围内，同除主项后得到商与一之差趋于零，恰为双语乘法渐近式。",
+      "definitions": "主项为 k 乘以严格介于 k 和 n 的素数倒数和。左侧以实数比较不同素因子计数与主项。",
+      "dependencies": "印本第 77 页给出主项，固定声明第 54 至 58 行以绝对值控制相对偏差。实际双语公式已由 KaTeX 渲染。",
+      "hypotheses": "在两个幂界内随 n 增大，可以用 k 小于 n 的固定次幂得到二倍 k 小于 n，素数和最终为正。",
+      "nonvacuity": "对 ε 小于二分之一的固定值，平方根附近存在可比的下标，且大 n 上主项严格为正。",
+      "quantifiers": "每个固定正 ε 下，对每个正 δ 最终在所有合格 k 上控制误差，从而刻画一致的小量。",
+      "scope_and_credit": "该式是 Paul Erdős 提出的渐近式。正文紧邻的式九涉及另一种对数比较量，其近线性范围有不同用途。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "误差恰等于右侧时满足非严格不等号。只在有限个 n 观察到误差违规仍允许提高阈值。",
+      "clause": "relative-error",
+      "conclusion": "证明该闭合命题可肯定首问。否证须找到固定正 ε 和 δ，使每个阈值之后仍有合格 n、k 严格违反误差界。",
+      "definitions": "绝对值内是计数减去主项，右侧是同一主项乘以正误差容许值。中文假设与英文假设使用相同公式。",
+      "dependencies": "实际 Lean 目标定义同一误差不等式，引用的固定上游首问为带 sorry 的命题声明。题仓证明或否证须由正式 CI 核验。",
+      "hypotheses": "可取任意正 δ，主项是非负的实数。大 n 的合格区间内可由 Bertrand 定理保证主项严格为正。",
+      "nonvacuity": "任意固定的正误差容许值都须通过，且对 ε 小于二分之一有无穷多 n 需要检查。",
+      "quantifiers": "该式受前文的全称 ε、全称 δ、存在 N、全称 n、全称 k 依序约束，只在达到阈值的合格下标上检查。",
+      "scope_and_credit": "冻结命题回答幂次首问的真假。Younis 定理可推出较大下标子区间的结论，较小幂次仍在冻结范围内。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d670d2216c4a8225e7a149f0db9dfe3dca705216851a1b7a319a0ccd82b4d1b8",
+  "repository": "lean4human/L4H-20261214-031827-FE43-BinomialPrimeDivisorAsymptoticInPowerRange",
+  "reviewer_operation": "site-review-KrOcEIi0-96DrhqDdkxRRzZCCuoNKum-si66I-urK40",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结 revision 3，sourceRevision 2bef3ca427ba3db5800ab3bf749d6bd77f065c53。管理回读、Git 快照、文件字节及 Target.lean 的 SHA-256 相符。指定的 workers/1108-050 路径在本工作副本中缺失，按逐题清单和实现回执定位原始核读登记、固定 PDF、E685 HTML 快照与上游 Lean 文件，并核对各自摘要。\n\nPaul Erdős 的 Acta 期刊版为第 33 卷第 1–2 期，1979 年，第 71–80 页。第 71 页定义 ν 为不同素因子计数。印本第 77 页（PDF 第 7 页）第 2 节末用 I conjecture that, for \"large\" k, 引出所录渐近式，末段说明 “I cannot even prove it if” 后接正幂下界，再问对数幂下界。印本未在猜想末段给出精确幂次上界。固定 E685 正文首问明确 n^ε<k≤n^(1−ε)，素数求和的两个端点均为严格不等式，末句对应另一子问。正幂最终大于固定对数幂，故对数幂子问若成立则推出首问。印本式九给出对数下界，并指出靠近 n 的幂次区间内该界成为渐近等式。后续章节转到连续整数及定理 1 的证明。原版保留猜想分类。https://users.renyi.hu/~p_erdos/1979-23.pdf#page=7 https://www.erdosproblems.com/685#content\n\n管理 revision 3 保存三条准确角色的引文。Acta 引文以 original-conjecture 标出 Paul Erdős，并以 sourceYear 1979 记录所核版本年份。索引引文定位首问的精确幂界，固定 Formal Conjectures 引文定位 Erdos685.erdos_685.parts.i。研究论文、猜想、Erdős 问题、数论及素数学科标签符合录入对象，targetRegistration.kind 为 open-question。固定源码头注明 Apache 2.0，第 54 至 59 行的首问带 sorry，第 70 至 75 行的对数幂加强也带 sorry，第 82 至 102 行证明的是单独的非严格对数下界。管理引文中这两条补充文献的角色均为普通引文。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/685.lean#L54-L75\n\nE685 讨论串指出较大下标的部分推论。已核 Khalid Younis 的 Asymptotics for smooth numbers in short intervals，arXiv:2409.05761v1，第 1 节定理 1.1，arXiv 版本标示 CC BY 4.0。固定 η>0 后，在非空范围 n^(17/30+η)≤k≤n^(1−η) 上可令 x=n−k、h=y=k，并选长度指数严格介于 17/30 和 17/30+η 之间。定理给出区间 (x,x+h] 中非 k 平滑数的比例，误差为 o(1)。因 k²>n，每个非 k 平滑数只有一个大于 k 的素因子，而该素因子至多出现在区间中一个整数上，且无法被 k! 消去。因此该计数等于二项式系数中大于 k 的不同素因子数。至多为 k 的不同素因子个数至多 π(k)=o(k)。对长区间 [1,x]，相同的唯一性允许用各素数倍数的个数求和。除以 x 后取整误差至多 π(x)/x=o(1)，将素数端点从 x 移到 n 的误差至多 k/x=o(1)，包含或排除 p=n 的差至多 1/n。素数倒数和由 Mertens 定理在此上界下最终大于一个仅依赖 η 的正常数，故得到所述子区间的相对渐近式。冻结首问仍要求任意正 ε 及其完整区间。该部分成果不支持完整书面解答或已有解答的引文角色。已核固定材料未提供覆盖整个冻结目标的证明或否证。https://www.erdosproblems.com/forum/thread/685#post-5206 https://arxiv.org/html/2409.05761v1#S1.Thmtheorem1 https://arxiv.org/abs/2409.05761v1\n\nKaTeX 0.19.1 对同一冻结稿与管理回读实际一致的四个文本字段以严格模式逐式渲染。英文题面和假设分别六处及十四处，中文也是六处及十四处。核对了两条显示式、幂界、绝对值、下标、实数误差参数和严格的素数求和端点。独立审核支持这一冻结目标的来源准入。本站的最终准入及已证或已否证状态各以对应题仓固定提交的必需 CI 与同次运行的正式产物为据。本审核为文本和静态语义核对。",
+  "source_digest": "3aebd6b063b9311b589300276fe997913b2bdd0ba1a8cc8479833730ca2909d1",
+  "target_id": "proposition"
+}
